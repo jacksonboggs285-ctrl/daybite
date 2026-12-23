@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daybite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Safety rule: this page may only talk to the USDA food database, nothing else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.nal.usda.gov; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daybite">
+<meta name="theme-color" content="#f1f1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12131c" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAQAElEQVR4AexdCXgURRaeCQkBEgIJkCCRQFaOQA7QRA7RBXUVWN391FUXRUQ5hSgkEAiEIxA5Q4AAgqyiggoLrLLq6gof64oLiiIIuROIQC5IQphADkICSfYfBucbZno63T3dXdUzNdQ01dVV9d773z/V1a+rO27DRx1hiSHAiYCbjn0YAnYQYOSwAwwr1ukYORgL7CLAyGEXGnaAkYNxwC4CjBx2oWEHGDkkcMBVmjByuIqnJdjJyCEBNFdpwsjhKp6WYCcjhwTQXKUJI4ereFqCnYwcEkBzlSaMHK7iaQl2ykoOCfJZE4oRYOSg2DmkVWPkIO0BiuUzclDsHNKqMXKQ9gDF8hk5KHYOadUYOUh7gGL5jByknUOxfEYOip1DWjVGDtIeoFg+IwfFziGtGiMHaQ9QLJ+Rg2LnkFaNkYO0ByiWz8hBsXNIq0YvOUgjo7b8Zt2tf9jcSsa9OzPNzTpjIb5qqcbIoRbSduTA4zhya6vX4d9vyZw3Z/R6HfL4ojKIgq1O4Q8jh8IA2+/eOC40N8PjqIItEjItJlQzJr2RJ83N6KPFFtIrMHJIx05yS/hUh2+zHh/JnaAhmhvHD3SFHQUSI4cCoPJ3afSnTgfH6nWOf/ToRK8HPUy9Ot6hZQ+MHJZoqJLXgxgyCwJF9DJ3aeyOkcOIAvtyIsDIwQmL/IUY+eXv1KZHFECQXKcYRg7gqUbCyK+GGJ3xnCXXKYaRQ8c+9hBwOXL4+XoMCPd5clTAaxN7Lk/st2V9xAdb7929I+qLvYMPfT0MCRnsohCHUAHVnhgZEBHmg4b2QHTWcpcgR2C3Nk+ODlgU32ffrkFIG5LD42b2GvNs4LAhfv1D2gf3aNfV39OnvbvJx8hgF4U4hAqoNiem18Y14WiIhE7AlW53tTFV5t8ag1T8NRQ+6qACTksOS0LsfC8ybkavR0d0cfDXj+boBFzZ9X7kPz66PyGu96jH/LsGeNpzsV4v19nfnoQWyvV6hxRwQnLcHdjm1ZeCkpeFykIIe/B36dz68Uf9583qvXZl2CsvBdlSBFcN9tqqWe6IGm5qKqq0rPBQn5VL+3+8LXL82O6BwkZ+x1WCoFfGdt+9PQqioYC5Q8d+tOZuHM04ooaTkGPI/b6bUsKRhg7y5YJTjTKIhgJIg6N85Yo0yKK3ZGU0T45+fb1xWbEqqb/lr1YWTKV1AjWipwQ7dKqXJth+K6MykgiiYXJ07OCBKeGW9QNwWWEfGQJHDh+9TEAqr8hmI0F4a3Ad1CQ5Wrnp/vqXwJ3vR2JK6Mg5lQsQGcqO/EAdOYwrBMRbpj1y+Hdp/da6iGmTenq1ayXeXsVbXDY05OTVKC5GpAC9XsrQoTFyDIrquG3zwH5924sER73qR44a1BMmRpKEWYdmyOHurp/8ao/VSaE+7T3EYKJ23fyztWqLVEyeNsjh6em2fHG/sc/fLWl0VAw8ro4NhgauYgrKRA8dWvhLTR06uG9MDh98P7EAhijHGippJYf4ZxpoHzkQpd6yLqJvH29RHiJY2VB5g6B0PtHiR12qydEzqC2YEditLZ/NlB0zUDtyONNpxae9e2JCSJcudu95UsaK2+q09qD693ZbS2H/UWpJaw998rL+wT3aCbOColp+fq0p0sZSFfGRDhrJgQDo0gUhIX3oDWZYYm6V9/Ol+krbSlv+XRrJMW1y8NDBfvx6U3vUz5fWkcMJ5hzDhvg9+1Q3an1vVIz3Sy85eNXmPEjXyNHV33P+7N6cimqlsH8/Ws+Gmp5ztGqlX7Kgr7f37YW+WmGDlZ6DozpalVCyK54bNEVIn/7TXRqdhFq639vLvV9f6kJ20pah03JaQSR0wrggS5S1m3/wgU7UKS8+PAoTaCHHtEnB7ahcnwGMxKaHhlJHDr34SxVYTQU5Bkb4PDK8M7RxjhTUve2AcB96bDESQ8KMQ0fHnCN6cjA9UMqiyaTxPWTpR5ZO9FJ7kXPkkKbDg0P9eveibgYnzRZzq/BQHwRszLsEM9p+qGn8i90JYqec6IkvB7mR/+kZ38gg2UbC6jvlsGFyxu+Cvca9QJj3xtmGSRtJW8LkcNZhw+QLWDd0MMkFbJJnGyb9SZKjf0h755ttmGA1bd3c9Avi+gT4a2xJikl5bEmSw5kuXwElZ8LdgKSFIZ6eJHHmVExIITGlcSfl0RHOE9vgwbpvb++Y6Ht4Ksh+yMGphlkfYuQYOsjXtyOtSx/M8AjL5OTV7Pm0ZO++C0eOGhoammwbjX7M/6214T6/vTzIsoISeQenGmaViJHjkeFdzEpoN5N/tnbM+OPTYtLe3nZ+y7vnFiblTJx+srC4ztaisP4+72waEHS3lhZLkyEHbgNF3dfBFkFtlRz+4fKk6FOl5fWWaheVXJ8ek1Z+6Y5CU4WuAW3eTo2gJDhmUol/68Z/WKGj9wR7+dD9VGOLhqdnVi16M5ezWk1tY9KqPM5DXl7uyxP7IYXI9yQOZhiOhEE59TQVkiHHwAhtDxvnztfGL84yIci5zcyuPl94jfMQCjF4bN0wIDU5POpeh1YGNeOj0+mR8NXJ/2HkEI3ppYqG2QlZdXUcE0/LvtIyqix3bfMDw31SVoTu3hEVPSUYvxY3Ya4wjhO3+kJGj8+tvEIbYRrJKlyv10WE0brQsiVLa2puzpqXYRDwzKO7u6Cfc1d/z+ee7pa6OuzzPYPjY3s/+1S3h3/fOSLMJ/CuNm083ZCQCb21LtV47gAjdLff0iOo95bM4T9OgByIGGp0woHL1LgFWZhy8mNqOhoo8inO9t7uox/3f31qcOL8vhvXhO98P3L/Z0ORkNm8LqJrgCd+VDiF6PE1CVB+S4Acwi7nlDddpITGxmZcqeaeFvTWnu6BbcL7yzk6EgGNBDm6a+8hRxBp7aZfj524goyQNDe2N0LAQmoKrBNEAjQC5MAIKRAReqq992Hhvw+UCdRnTkyv8FCZlwkSAY0AOYj8CAT6lbPaVwfKPvp7Eech28KXX+j+xMgA23IHSxBAc7AHCc0JkENbjxp//6MhZUO+QGQfe7jLhJcVecDCVUaO1q0JMFKgd62qZWRVJS7PNV5DWh3g2h0U2XGeYs9yEgGNgJ+8vbTxwCPCoHMXZd28aYwtcJHhjjKEw5ct7ifvJNRSgKuQQwk7i4rrMDPAnLG45LolppLzZeX1sfNaDoOa+sd1ZsryMCXsMvWPrbAXBqGinInAyCEviNm51VPeODVu8i9rUvOTU/NfmnRi6oxTecKiEfaARBg0LiHzylVBr37r5OexblWYt7eyr1P2JvF8uZs9gDRRnp1TPT02/XT+He+FzTtTO3Vm2oH/lEszQVQYtG1bt/Wrwzt3cpJVS1aIESAH0LdSQtpufX1T4grum+bocOXaMzjLICM2YQYqMAza2kO/ZlkYziliRUioj8FMQisHm2iYHHAhbpDy2I+zjNjxY3ny6aPHKnn6NB/CnY7EhJAwWWPk5s5tMw03WrgJbNvE8RIC5Kipvem43ujh13N3nE1QYpswfgjnB8KgB7+9ZNsJZ0nczF7DhvhxHlKiUK7hVpRuJMhRIw85WrnphZgqkB+42CEeBuUxx1VOK0IWQ/DAZD7U6x4vc54/0yI/KAmD8lghF2g8ImwPERg5SsvkCUUg7hTcU9gNXp2Ohx/0hEFt3WMuKSyyu+jQXEf2DAFyFBZxrNyXYBjCkfNiRbx6kJMfVIVBeUDgfNyBp74sh0iQg+uxDmnG9O3jPV/M7QwrflRcbpg1X2gYtHtgm5TlofJG8IRbXVrG8ayD8ObSahIgR6lMpxWTwSP/4C+NH5jixcZnVF4RGgZFsItImNJkZqGLnFZw2+JqlSCXmHBpcQt+4MKyxWrmChg/Pvvy4txF2QJXg3q1a5WyIoxgGLS0vN5VJqS4A56RVW12lSyZJ0cFiBo/UjefxU0ZIaLd3fWrkgj//YZT6VeFqCp7HQKnFdighLUYP0TxA2q0mBAGXbogRPY1fy3KtaqgBFxWIjh3nYccME92fuBspWYYFCZwJjLk0BF61SQi3/JOO8yYysgPhVaDmlUVmMGEo5TEpQrUIzNyYNoh8P4WVBSbwI85Mb3EtrKq/8eRAQqtBrUS1OIuqWEDipEhBwTvPyhxvQXatpieGClufmrV4aDIjrPfUPVdPFYKWO4qCpSlINs8MXLgB2FQ8g8pYvyQNj9FVF7R1aC2PuApqbzSAKB4Kih6iBg5YNV/v6vAVrkkgR9kw6C2UHxzSFmIbCValjgzOWCnKH508vMgGwaFwlZJ6d+PlTirXZLkQBjKwZXAVsZw7grkB4WrQU/n1wAiTqPUKSRJDli4Z18JtkqnFvmBMGjym6FBwt7mprS25v4/3CX0GUxzE3kzhMnx3eGKIvlu0vJAA34gomWvQuJ88mFQK92KS+qOHDVYFaq8S5gcjU26nXuL1bEZ91/Wrgzt2MHDUpyfrwcKH3pAvdWgltJ58h/vUQkWHh0IkwOaHfymvOJyAzIqpMiBHXe8c9+ShJDpk4OjpwTjvsn2v92HQhVEixJx2dAAWEQ1UaIyeXJg8Ni2o0AJ2zj77ODjPuKhTs8/0+25p7sNf7CTT3saH9x9d3sBYOHUX81C8uSAtQgCnjgl9KU5qO/cCVEvAEKDjVSQA0Bs2Hy2sVHQ8+yo7MSpoaFp7UahrwNRGgdayFFYXPfPf11U2lr6+//kswtFMr0owHFjZSSHo8rgRHuugMACfEf1lq/9+YJrO0jHNiytoYgc9fVNS1fkXr/eaKmf6+RheOKKXIBAj8kUkQOgnC+sS91yFhkXTDC8oFCeJ3rkQo8ucsAqTNT3S321BpprNMFkGE6b8tSRAwCt25iPyzlkXCTBWJhMobE0kqPhRvP8JdkuMjnNPV0NY2EyI4dQBOrqmuISMi9clOeRa6FSVa+HH8DchdkwVnXJggTSOHKYFL9suDE7IVO12y4moWpuQf24hMyqanneVqKE5vSSA9ZeLK2fFpN2VsAbfFBZWwljxsy5GfgB0Kw21eQAcJcqGmbMycjJk/nxSfRMMGEG+vqsdJhGUAchomknB2yoqW2Mjc88+hPhlS/QRJb008+VcxZm1V7TQKxPA+SAS67XNy1Iytm5t7hZy/fmoPyuvcW4NrlxQxtmaIMc4EdTk+7dDwriF2dVVcv5+gb0rE4yVDZgwHjngwIYoo5Ex6VohhwmU48dvzIp+hTO2aZdrWwzsqomTj91/BeNrVnRGDnAhvJLDbHzMje+fVYTp20ouWnruRlzhL5CCAbSk2glBy9COHnv++LiuEknyD7zw6ujDkp+fbAcSn76+QXk+SvTeVST5DBBaai8kbQqD6PIefpWgUCl12enr153BkqatNXiVsPkMMF9Mu3qhOknl6zIyzsj6I96mlopt4UaS1fmQaWsHM3HZjRPDrgZ8/9DhyumzkiLic9EFAElRBJEIx4DNb79XwVUIqKDvEKdgRxmRHAVE784e8wrx7fver/04AAAAfZJREFULCpR66YdBEEchEL0SUJvdjMjIG/Gqchhgqa0rH77x4VjJ5yInpX++VelCkWp0S06hwgIgjgINUl3pq0TksPsHpz117/163Pjfn5xwok1qfnfHLrk4PQQzdFJysb8sRNPoFt0DhFmcc6XcWZymL2Fm+NfHSh7c/XpZ148hoSoA7iy+5OS7380ZOdWnyu4Vlpeb751jgx2UYhDqIBqKRvycQcVDZHQyZdfl5VcoHKhidlgmTIuQQ5LrPDrT8+sAle2vnd+wdKc6bHpr752csz4439+/qcRo79HQga7KMQhVEC1L/eXpWVUoaFlP66QdzlyuIJT5bKRkUMuJJ2wH0YOJ3SqXCYxcsiFpBP2w8jhhE6VyyRGDrmQdMJ+XIIcTug3VUxi5FAFZm0KYeTQpt9U0ZqRQxWYtSmEkUObflNFa0YOVWDWphBGDm36TRWtGTlUgVmDQqAyIwdAYIkbAUYOblxYKRBg5AAILHEjwMjBjQsrBQKMHACBJW4EGDm4cWGlQICRAyCwxI0AIwc3LvZLXegII4cLOVusqYwcYhFzofqMHC7kbLGmMnKIRcyF6jNyuJCzxZrKyCEWMReqz8jhQs4Wa6p85BArmdWnHgFGDupdRE5BRg5y2FMvmZGDeheRU5CRgxz21Etm5KDeReQU/D8AAAD//+MFqdMAAAAGSURBVAMAYqw8f0Rm5bAAAAAASUVORK5CYII=">
+
+<!-- ============ PART 1: THE LOOK (colours, sizes, spacing) ============ -->
+<style>
+:root{
+  --bg:#f1f1f7; --card:#fff; --ink:#1b1d2e; --soft:#5b5f78; --line:#e0e1ec;
+  --brand:#3f48c4; --on-brand:#fff; --tint:#e6e8fb; --warn-bg:#fff0d6; --warn-ink:#704600; --bad:#b3261e;
+  --tabs:calc(62px + env(safe-area-inset-bottom));
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12131c; --card:#1d1f2c; --ink:#eeeffa; --soft:#a5a9c4; --line:#32354a;
+  --brand:#949cff; --on-brand:#12131c; --tint:#2b2f52; --warn-bg:#3d2f14; --warn-ink:#ffd58a; --bad:#ff9d94;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,-apple-system,system-ui,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top) 0 calc(var(--tabs) + 24px)}
+main{max-width:560px;margin:0 auto;padding:12px 16px}
+h1{font-size:28px;margin:8px 0 14px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a{color:var(--brand)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+.soft{color:var(--soft)} .small{font-size:14px} .num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px} .grow{flex:1;min-width:0}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;background:var(--tint);color:var(--brand);font-weight:650}
+.btn.main{background:var(--brand);color:var(--on-brand)}
+.btn.bad{background:none;color:var(--bad)}
+.btn.wide{width:100%;margin-top:10px}
+.icon{width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--brand);font-size:23px;line-height:1;flex:none;padding:0}
+.link{min-height:44px;color:var(--brand);font-weight:650;padding:0 4px}
+input,select{width:100%;min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);padding:8px 13px;font-size:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+label input,label select{margin-top:5px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.note .link{color:inherit;text-decoration:underline}
+
+.datebar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.datepick{position:relative;text-align:center;padding:4px 16px}
+.datepick b{display:block;font-size:21px;letter-spacing:-.01em}
+.datepick input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}
+.datepick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+.datepick:focus-within{outline:3px solid var(--brand);border-radius:12px}
+.hero{font-size:44px;font-weight:750;letter-spacing:-.03em;line-height:1.05}
+.bar{height:7px;border-radius:9px;background:var(--tint);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:16px}
+.miss{color:var(--warn-ink);font-size:13px}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.item{flex:1;min-width:0;text-align:left;padding:11px 0;min-height:56px;display:flex;gap:12px;align-items:center}
+.item b{font-weight:600;display:block;overflow-wrap:anywhere}
+.sect{font-size:14px;font-weight:700;color:var(--soft);margin:18px 4px 8px}
+.chips{display:flex;gap:6px;margin-bottom:12px}
+.chips.wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.chips button{flex:1;min-height:44px;border-radius:13px;background:var(--card);color:var(--soft);font-size:14px;font-weight:650;padding:4px}
+.chips button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{background:var(--card)}
+
+.plot{display:flex;height:220px;position:relative;margin-top:26px;border-bottom:1.5px solid var(--line)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0;min-width:0}
+.col i{width:min(26px,62%);background:var(--brand);border-radius:5px 5px 0 0;min-height:2px;flex:none}
+.col.part i{opacity:.55}
+.col span{font-size:12px;color:var(--soft);margin-bottom:4px}
+.goal{position:absolute;left:0;right:0;border-top:2px dashed var(--soft);pointer-events:none}
+.days{display:flex;margin-top:6px;font-size:13px;color:var(--soft)}
+.days span{flex:1;text-align:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%} th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left} summary{min-height:44px;display:flex;align-items:center;color:var(--brand);font-weight:650;cursor:pointer}
+
+nav{position:fixed;bottom:0;left:0;right:0;height:var(--tabs);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav div{display:flex;max-width:560px;margin:auto;height:62px}
+nav button{flex:1;font-size:12px;font-weight:650;color:var(--soft);padding:0}
+nav button svg{display:block;margin:0 auto 2px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current]{color:var(--brand)}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:26px 26px 0 0;
+  bottom:var(--kb,0px);max-height:calc(var(--vh,100dvh) - 34px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0a0b1688}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet>.row:first-child{margin-bottom:14px;align-items:flex-start}
+.sheet h2{font-size:21px;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--bg);border-radius:16px;padding:12px;margin:4px 0 14px}
+.facts b{display:block;font-size:18px}
+.stick{position:sticky;bottom:0;background:var(--card);padding:6px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(var(--tabs) + 12px);max-width:528px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 8px 6px 16px;display:flex;align-items:center;min-height:52px;z-index:6}
+#toast[hidden]{display:none} #toast .link{color:inherit;text-decoration:underline;padding:0 10px}
+</style>
+</head>
+
+<!-- ============ PART 2: THE SKELETON (empty boxes the code fills in) ============ -->
+<body>
+<main id="view"><p>Opening your log…</p></main>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Main"><div>
+  <button data-act="tab" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Today</button>
+  <button data-act="tab" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+  <button data-act="tab" data-v="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Week</button>
+  <button data-act="tab" data-v="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg>Settings</button>
+</div></nav>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="sheet" id="sheet"></div></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* ============ PART 3: BASICS (lists and small helpers) ============ */
+const NUTS = [
+  {k:'kcal', name:'Calories', unit:'kcal', dp:0},
+  {k:'p',    name:'Protein',  unit:'g',    dp:1},
+  {k:'c',    name:'Carbs',    unit:'g',    dp:1},
+  {k:'f',    name:'Fat',      unit:'g',    dp:1},
+  {k:'fib',  name:'Fiber',    unit:'g',    dp:1},
+  {k:'na',   name:'Sodium',   unit:'mg',   dp:0},
+];
+const MEALS = {breakfast:'Breakfast', lunch:'Lunch', dinner:'Dinner', snacks:'Snacks'};
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const clone = x => JSON.parse(JSON.stringify(x));
+// Makes any text safe to show on the page (food names come from outside).
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v, dp) => v.toLocaleString(undefined, {maximumFractionDigits: dp});
+const show = (v, nut) => v == null ? 'missing' : fmt(v, nut.dp) + ' ' + nut.unit;
+
+// Reads a typed number. Blank gives null (missing). Nonsense gives NaN.
+function readNum(text) {
+  let s = String(text).trim();
+  if (!s) return null;
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+  else s = s.replace(',', '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+// Dates are stored as plain text like 2026-01-31, in your local time.
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toDate = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d, 12); };
+const addDays = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n); return dayKey(d); };
+const today = () => dayKey(new Date());
+
+/* ============ PART 4: THE MATH (servings and totals) ============ */
+// A food stores its numbers for a "base" amount, e.g. per 100 g.
+// Eating 2 servings of 50 g from a per-100 g food = 2 * 50 / 100 = 1 times those numbers.
+function nutrition(food, qty, serving) {
+  const times = qty * serving.amount / food.base.amount, out = {};
+  for (const {k} of NUTS) out[k] = food.n[k] == null ? null : food.n[k] * times;
+  return out;
+}
+// Adds up entries. Unknown numbers are counted as missing, never as zero.
+function totals(entries) {
+  const out = {};
+  for (const {k} of NUTS) out[k] = {sum: 0, missing: 0, known: 0};
+  for (const e of entries) {
+    const n = nutrition(e.food, e.qty, e.serving);
+    for (const {k} of NUTS) n[k] == null ? out[k].missing++ : (out[k].sum += n[k], out[k].known++);
+  }
+  return out;
+}
+const isUnit = s => s.label === 'g' || s.label === 'ml';
+function amountText(qty, s) {
+  if (isUnit(s)) return `${fmt(qty, 1)} ${s.label}`;
+  return qty === 1 ? s.label : `${fmt(qty, 2)} × ${s.label}`;
+}
+// Every way this food can be measured, always ending with plain g (or ml) when the weight is known.
+function servingsOf(food) {
+  const list = food.servings.slice();
+  if (food.base.unit !== 'serving') list.push({label: food.base.unit, amount: 1});
+  return list;
+}
+const sameServing = (a, b) => a && b && a.label === b.label && Math.abs(a.amount - b.amount) < 1e-9;
+const missingNames = food => NUTS.filter(x => food.n[x.k] == null).map(x => x.name.toLowerCase());
+
+/* ============ PART 5: SAVING (a small database inside your browser) ============ */
+let S = {goals: {}, foods: {}, meals: {}, days: {}};   // everything the app knows, while it is open
+const STORES = ['days', 'foods', 'meals', 'meta'];
+let dbPromise = null;
+function openDb() {
+  return dbPromise ||= new Promise((ok, no) => {
+    const r = indexedDB.open('daybite', 1);
+    r.onupgradeneeded = () => STORES.forEach(s => r.result.createObjectStore(s, {keyPath: 'id'}));
+    r.onsuccess = () => {
+      r.result.onclose = () => dbPromise = null;
+      r.result.onversionchange = () => { r.result.close(); dbPromise = null; };
+      ok(r.result);
+    };
+    r.onerror = () => { dbPromise = null; no(r.error); };
+  });
+}
+// Does a group of changes together: either all of them are saved, or none are.
+async function transact(work, mode = 'readwrite') {
+  const run = async () => {
+    const db = await openDb();
+    return new Promise((ok, no) => {
+      const tx = db.transaction(STORES, mode);
+      const result = work(name => tx.objectStore(name));
+      tx.oncomplete = () => ok(result);
+      tx.onerror = tx.onabort = () => no(tx.error || new Error('Save stopped'));
+    });
+  };
+  try { return await run(); }
+  catch (e) {
+    if (e.name !== 'InvalidStateError') throw e;
+    dbPromise = null; return run();           // iPhones sometimes close the database; reopen once
+  }
+}
+async function loadAll() {
+  const req = await transact(st => Object.fromEntries(STORES.map(s => [s, st(s).getAll()])), 'readonly');
+  const byId = s => Object.fromEntries(req[s].result.map(x => [x.id, x]));
+  const next = {goals: {}, foods: byId('foods'), meals: byId('meals'), days: {}};
+  for (const d of req.days.result) next.days[d.id] = d.entries;
+  for (const m of req.meta.result) if (m.id === 'goals') next.goals = m.goals;
+  S = next;
+}
+const channel = 'BroadcastChannel' in window ? new BroadcastChannel('daybite') : null;
+if (channel) channel.onmessage = async () => { await loadAll(); if (!dlg.open) render(); };
+// save({days:[...], foods:[...], meals:[...], goals:true}) writes just the parts that changed.
+async function save(what) {
+  try {
+    await transact(st => {
+      for (const k of what.days || []) S.days[k]?.length ? st('days').put({id: k, entries: S.days[k]}) : st('days').delete(k);
+      for (const s of ['foods', 'meals']) for (const id of what[s] || []) S[s][id] ? st(s).put(S[s][id]) : st(s).delete(id);
+      if (what.goals) st('meta').put({id: 'goals', goals: S.goals});
+    });
+    channel?.postMessage('changed');
+    return true;
+  } catch (e) {
+    try { await loadAll(); } catch {}
+    render();
+    toast('That could not be saved. Your browser storage may be full or turned off.');
+    return false;
+  }
+}
+// Your USDA key lives in its own separate place, so backups can never pick it up.
+const getKey = () => { try { return localStorage.getItem('daybite-usda-key') || ''; } catch { return ''; } };
+const flag = (k, v) => { try { if (v === undefined) return localStorage.getItem('daybite-' + k); localStorage.setItem('daybite-' + k, v); } catch { return null; } };
+
+/* ============ PART 6: USDA SEARCH ============ */
+const API = 'https://api.nal.usda.gov/fdc/v1/';
+async function usda(path, params, signal, body) {
+  const url = API + path + '?' + new URLSearchParams({...params, api_key: getKey()});
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  signal?.addEventListener('abort', () => stop.abort());
+  try {
+    let r;
+    try { r = await fetch(url, {signal: stop.signal, ...(body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})}); }
+    catch (e) {
+      if (signal?.aborted) throw {cancelled: true};
+      if (stop.signal.aborted) throw {msg: 'USDA took too long to answer.'};
+      if (!navigator.onLine) throw {msg: 'You seem to be offline.'};
+      throw {msg: 'Could not reach USDA. Check your internet connection, or try again in a little while.'};
+    }
+    if (r.status === 429) throw {msg: 'You have reached the USDA search limit for now. It usually clears within an hour.', limit: true};
+    if (r.status === 401 || r.status === 403) throw {msg: 'USDA did not accept your key. Check it in Settings.', key: true};
+    if (!r.ok) throw {msg: `USDA is having trouble right now (error ${r.status}).`};
+    try { return await r.json(); }
+    catch { if (signal?.aborted) throw {cancelled: true}; throw {msg: 'USDA sent an answer Daybite could not read.'}; }
+  } finally { clearTimeout(timer); }
+}
+// USDA gives each nutrient an ID number. The first ID found in each list wins.
+const IDS = {kcal: [1008, 2048, 2047], p: [1003], c: [1005, 1050], f: [1004, 1085], fib: [1079, 2033], na: [1093]};
+function readNutrients(list) {
+  const found = {}, out = {};
+  for (const x of list || []) {
+    const id = x.nutrientId ?? x.nutrient?.id, v = x.value ?? x.amount;
+    if (typeof v === 'number' && isFinite(v) && v >= 0) found[id] = v;
+  }
+  for (const k in IDS) { const id = IDS[k].find(i => i in found); out[k] = id ? found[id] : null; }
+  if (out.kcal == null && 1062 in found) out.kcal = found[1062] / 4.184;   // kilojoules to calories
+  return out;
+}
+// Branded names often arrive IN ALL CAPITALS, which is hard to read.
+const calm = s => /[a-z]/.test(s) ? s : s.toLowerCase().replace(/(^|[\s(\/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+function fromUsda(x) {
+  const branded = x.dataType === 'Branded';
+  const u = String(x.servingSizeUnit || '').toLowerCase();
+  const unit = branded && ['ml', 'mlt'].includes(u) ? 'ml' : 'g';
+  const food = {id: 'usda-' + x.fdcId, name: calm(x.description || 'Unnamed food'), source: branded ? 'branded' : 'generic',
+    brand: branded ? calm(x.brandName || x.brandOwner || '') : '', base: {unit, amount: 100}, n: readNutrients(x.foodNutrients), servings: branded ? [] : readPortions(x.foodMeasures)};
+  food.full = branded || food.servings.length > 0;
+  if (branded && x.servingSize > 0 && ['g', 'grm', 'gm', 'ml', 'mlt'].includes(u)) {
+    const home = String(x.householdServingFullText || '').trim().replace(/\bONZ\b/g, 'oz').replace(/\b(CONTAINER|CUP|BAR|PIECE|PACKAGE|BOTTLE|CAN)S?\b/g, w => w.toLowerCase());
+    food.servings.push({label: home ? `1 serving (${home})` : '1 serving', amount: x.servingSize});
+  }
+  return food;
+}
+// Turns USDA portion data into friendly choices such as "1 cup" or "1 large".
+function readPortions(list) {
+  const out = [];
+  for (const p of (list || []).slice().sort((a, b) => (a.sequenceNumber || a.rank || 0) - (b.sequenceNumber || b.rank || 0))) {
+    if (!(p.gramWeight > 0)) continue;
+    let label = String(p.disseminationText || p.portionDescription || '').trim(), amount = p.gramWeight;
+    if (/quantity not specified/i.test(label)) continue;
+    if (!label) {
+      const mu = p.measureUnit?.name, unit = !mu || mu === 'undetermined' ? '' : mu === 'RACC' ? 'standard serving' : mu;
+      const words = [unit, p.modifier].filter(Boolean).join(', ');
+      if (!words) continue;
+      label = '1 ' + words; amount = p.gramWeight / (p.amount > 0 ? p.amount : 1);
+    }
+    if (!out.some(o => o.label === label)) out.push({label, amount});
+  }
+  return out;
+}
+async function addPortions(food) {
+  const d = await usda('food/' + food.id.slice(5), {});
+  const n = readNutrients(d.foodNutrients);
+  for (const {k} of NUTS) if (n[k] != null) food.n[k] = n[k];
+  food.servings = readPortions(d.foodPortions);
+  food.full = true;
+}
+let Q = {text: '', done: '', generic: null, branded: null, stop: null};
+async function runSearch() {
+  const text = Q.text.trim();
+  Q.stop?.abort();
+  if (!text || !getKey()) { Q.done = text; drawResults(); return; }
+  const stop = Q.stop = new AbortController();
+  Q.done = text; Q.generic = Q.branded = {wait: true}; drawResults();
+  const group = async (name, dataType) => {
+    let res;
+    try {
+      const ask = {query: text, dataType, pageSize: 25, requireAllWords: true};
+      const simple = () => usda('foods/search', {...ask, dataType: dataType.filter(t => !t.includes('(')).join()}, stop.signal);
+      // USDA rejects names with brackets in a web address, so send the full list as a message.
+      // If that fails, ask again the simple way, which also gives a clearer reason when something is wrong.
+      const d = name === 'branded' ? await simple() : await usda('foods/search', {}, stop.signal, ask).catch(e => { if (e.cancelled || e.key || e.limit) throw e; return simple(); });
+      res = {items: (d.foods || []).map(fromUsda)};
+    } catch (e) { if (e.cancelled) return; res = e.msg ? e : {msg: 'USDA sent an answer Daybite could not read.'}; }
+    if (Q.stop !== stop) return;
+    Q[name] = res; drawResults();
+  };
+  await Promise.all([group('generic', ['Foundation', 'SR Legacy', 'Survey (FNDDS)']), group('branded', ['Branded'])]);
+}
+
+/* ============ PART 7: THE FOUR SCREENS ============ */
+const guessMeal = () => { const t = new Date().getHours(); return t < 11 ? 'breakfast' : t < 16 ? 'lunch' : t < 21 ? 'dinner' : 'snacks'; };
+const ui = {tab: 'today', date: today(), now: today(), meal: guessMeal(), nut: 'kcal', all: false};
+const dlg = $('dlg');
+
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.dataset.v === ui.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('view').innerHTML = {today: viewToday, add: viewAdd, week: viewWeek, settings: viewSettings}[ui.tab]();
+  if (ui.tab === 'add') drawResults();
+}
+function dateName(k) {
+  const diff = Math.round((toDate(k) - toDate(today())) / 864e5);
+  return {0: 'Today', '-1': 'Yesterday', 1: 'Tomorrow'}[diff] || toDate(k).toLocaleDateString(undefined, {weekday: 'long'});
+}
+const longDate = k => toDate(k).toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'});
+const missText = t => t.missing ? `<div class="miss">${t.missing} food${t.missing > 1 ? 's' : ''} missing</div>` : '';
+const totalText = (t, nut) => t.missing && !t.known ? '—' : fmt(t.sum, nut.dp);
+function goalText(t, nut) {
+  const g = S.goals[nut.k];
+  return g ? ` / ${fmt(g, nut.dp)} ${nut.unit}` : ` ${nut.unit}`;
+}
+function goalBar(t, nut) {
+  const g = S.goals[nut.k];
+  return g ? `<div class="bar" aria-hidden="true"><i style="width:${Math.min(100, t.sum / g * 100)}%"></i></div>` : '';
+}
+function viewToday() {
+  const list = S.days[ui.date] || [], t = totals(list), [cal, ...rest] = NUTS, g = S.goals.kcal;
+  const iphoneTip = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone && !flag('tip');
+  return `<div class="datebar">
+    <button class="icon" data-act="day" data-v="-1" aria-label="Previous day">‹</button>
+    <div class="datepick"><b>${h(dateName(ui.date))}</b><span class="soft small">${h(longDate(ui.date))}</span>
+      <input type="date" id="datepick" value="${ui.date}" aria-label="Choose a day"></div>
+    <button class="icon" data-act="day" data-v="1" aria-label="Next day">›</button></div>
+  ${iphoneTip ? `<div class="note"><b>Before you start logging</b><p>In Safari, tap Share, then “Add to Home Screen”. Always open Daybite from that icon. The icon and Safari keep separate logs.</p><button class="link" data-act="tip">Got it</button></div>` : ''}
+  <section class="card" aria-label="Daily totals">
+    <div class="hero num">${totalText(t.kcal, cal)}</div>
+    <div class="soft">${g ? `of ${fmt(g, 0)} calories${t.kcal.missing ? '' : `, ${fmt(Math.abs(g - t.kcal.sum), 0)} ${t.kcal.sum > g ? 'over' : 'left'}`}` : 'calories'}</div>
+    ${goalBar(t.kcal, cal)}${missText(t.kcal)}
+    <div class="stats">${rest.map(x => `<div><div class="small soft">${x.name}</div><div class="num"><b>${totalText(t[x.k], x)}</b><span class="soft small">${goalText(t[x.k], x)}</span></div>${goalBar(t[x.k], x)}${missText(t[x.k])}</div>`).join('')}</div>
+    ${Object.keys(S.goals).length ? '' : '<button class="link" data-act="tab" data-v="settings">Set your goals</button>'}
+  </section>
+  ${Object.entries(MEALS).map(([m, name]) => {
+    const items = list.filter(e => e.meal === m), mt = totals(items).kcal;
+    return `<section class="card" aria-label="${name}"><div class="row"><h2 class="grow">${name}</h2>
+      ${items.length ? `<span class="soft small num">${totalText(mt, cal)} kcal${mt.missing ? ', some missing' : ''}</span>` : ''}
+      <button class="icon" data-act="addto" data-v="${m}" aria-label="Add to ${name}">+</button></div>
+      <ul class="list">${items.map(entryRow).join('')}</ul>
+      ${items.length ? `<button class="link small" data-act="savemeal" data-v="${m}">Save as a meal</button>` : ''}</section>`;
+  }).join('')}`;
+}
+function entryRow(e) {
+  const n = nutrition(e.food, e.qty, e.serving), miss = missingNames(e.food);
+  return `<li><button class="item" data-act="edit" data-v="${h(e.id)}"><span class="grow"><b>${h(e.food.name)}</b>
+    <span class="soft small">${h([e.food.brand, amountText(e.qty, e.serving)].filter(Boolean).join(', '))}</span>
+    ${miss.length ? `<span class="miss" style="display:block">Missing: ${miss.join(', ')}</span>` : ''}</span>
+    <span class="num">${n.kcal == null ? '<span class="miss">missing</span>' : fmt(n.kcal, 0)}</span></button></li>`;
+}
+
+function viewAdd() {
+  return `<h1>Add food</h1><p class="soft small" style="margin-top:-10px">Logging to ${h(dateName(ui.date))}, ${h(longDate(ui.date))}</p>
+  <div class="chips" role="group" aria-label="Meal">${Object.entries(MEALS).map(([m, n]) => `<button data-act="meal" data-v="${m}" aria-pressed="${m === ui.meal}">${n}</button>`).join('')}</div>
+  <form class="search" id="searchform"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Search foods" aria-label="Search foods" value="${h(Q.text)}"><button class="btn main">Search</button></form>
+  <div id="results"></div>`;
+}
+const recents = () => Object.values(S.foods).filter(f => f.lastUsed).sort((a, b) => b.lastUsed - a.lastUsed);
+function foodRow(f, from) {
+  const last = f.last, s = last || {qty: 1, serving: f.servings[0] || {label: f.base.unit, amount: f.base.amount}};
+  const text = last || f.servings[0] ? amountText(s.qty, s.serving) : `${f.base.amount} ${f.base.unit}`;
+  const cal = nutrition(f, s.qty, s.serving).kcal;
+  return `<li><button class="item" data-act="food" data-from="${from}" data-v="${h(f.id)}"><span class="grow"><b>${h(f.name)}</b>
+    <span class="soft small">${h([f.brand, text, cal == null ? 'calories missing' : fmt(cal, 0) + ' kcal'].filter(Boolean).join(', '))}</span></span></button>
+    ${last ? `<button class="icon" data-act="quick" data-v="${h(f.id)}" aria-label="Log ${h(f.name)}, ${h(text)}">+</button>` : ''}</li>`;
+}
+const section = (title, rows) => rows.length ? `<div class="sect">${title}</div><section class="card"><ul class="list">${rows.join('')}</ul></section>` : '';
+function mealRow(m) {
+  const t = totals(m.items).kcal;
+  return `<li><button class="item" data-act="mealsheet" data-v="${h(m.id)}"><span class="grow"><b>${h(m.name)}</b><span class="soft small">${m.items.length} food${m.items.length === 1 ? '' : 's'}, ${totalText(t, NUTS[0])} kcal${t.missing ? ', some missing' : ''}</span></span></button>
+    <button class="icon" data-act="logmeal" data-v="${h(m.id)}" aria-label="Log ${h(m.name)}">+</button></li>`;
+}
+function drawResults() {
+  const box = $('results'); if (!box) return;
+  const text = Q.text.trim().toLowerCase(), words = text.split(/\s+/);
+  const hit = s => words.every(w => s.toLowerCase().includes(w));
+  const own = Object.values(S.foods).filter(f => f.source === 'own' && !f.lastUsed).sort((a, b) => a.name.localeCompare(b.name));
+  const meals = Object.values(S.meals).sort((a, b) => a.name.localeCompare(b.name));
+  const create = `<button class="btn wide" data-act="newfood">Add a food from its label</button>`;
+  if (!text) {
+    const r = recents(), some = ui.all ? r : r.slice(0, 12);
+    box.innerHTML = section('Recent foods', some.map(f => foodRow(f, 'saved'))) +
+      (r.length > some.length ? `<button class="link" data-act="all">Show all ${r.length} foods</button>` : '') +
+      section('Saved meals', meals.map(mealRow)) + section('My foods, not logged yet', own.map(f => foodRow(f, 'saved'))) +
+      (r.length || own.length || meals.length ? '' : `<div class="card soft">Foods you log will show up here, ready to add again with one tap.</div>`) + create;
+    return;
+  }
+  const mine = [...recents(), ...own].filter(f => hit(f.name + ' ' + f.brand));
+  let out = section('Your foods', mine.map(f => foodRow(f, 'saved'))) + section('Saved meals', meals.filter(m => hit(m.name)).map(mealRow));
+  const fallback = ' You can still log your saved foods and your own foods.';
+  if (!getKey()) out += `<div class="note"><b>Add your USDA key to search</b><p>It is free and takes about a minute.${fallback}</p><button class="link" data-act="tab" data-v="settings">Open Settings</button></div>`;
+  else if (Q.done.toLowerCase() !== text) out += `<p class="soft" style="padding:8px 4px">Tap Search to look in the USDA database.</p>`;
+  else {
+    const {generic: a, branded: b} = Q, bad = x => x?.msg;
+    const err = (x, what) => `<div class="note" role="alert"><b>${what}</b><p>${h(x.msg)}${fallback}</p><button class="link" data-act="retry">Try again</button>${x.key ? '<button class="link" data-act="tab" data-v="settings">Open Settings</button>' : ''}</div>`;
+    const part = (x, title) => x.wait ? `<p class="soft" role="status" style="padding:8px 4px">Searching ${title.toLowerCase()}…</p>` : bad(x) ? err(x, title + ' could not load') :
+      section(title, x.items.map(f => foodRow(f, title === 'Generic foods' ? 'generic' : 'branded'))) || `<p class="soft" style="padding:8px 4px">No ${title.toLowerCase()} found.</p>`;
+    out += bad(a) && bad(b) ? err(a.key ? a : b, 'Search did not work') : part(a, 'Generic foods') + part(b, 'Branded foods');
+  }
+  box.innerHTML = out + create;
+}
+
+function viewWeek() {
+  const nut = NUTS.find(x => x.k === ui.nut), end = today(), goal = S.goals[nut.k];
+  const days = Array.from({length: 7}, (_, i) => { const k = addDays(end, i - 6), list = S.days[k] || []; return {k, on: list.length > 0, all: totals(list), t: totals(list)[nut.k]}; });
+  const usable = days.filter(d => d.on && d.t.known), top = Math.max(goal || 0, ...usable.map(d => d.t.sum)) || 1;
+  const avg = usable.length ? usable.reduce((s, d) => s + d.t.sum, 0) / usable.length : null, part = days.some(d => d.t.missing);
+  const say = d => !d.on ? 'nothing logged' : `${d.t.known ? show(d.t.sum, nut) : 'missing'}${d.t.missing ? `, ${d.t.missing} missing` : ''}`;
+  return `<h1>Last 7 days</h1><div class="chips wrap" role="group" aria-label="What to show">${NUTS.map(x => `<button data-act="nut" data-v="${x.k}" aria-pressed="${x.k === ui.nut}">${x.name}</button>`).join('')}</div>
+  <section class="card"><div class="hero num">${avg == null ? '—' : fmt(avg, nut.dp)}</div>
+    <div class="soft">${avg == null ? 'Nothing to show yet' : `${nut.unit} a day on average, over ${usable.length} logged day${usable.length > 1 ? 's' : ''}`}</div>
+    <div class="plot">${goal ? `<div class="goal" style="bottom:${goal / top * 88}%"></div>` : ''}
+      ${days.map(d => `<button class="col ${d.t.missing ? 'part' : ''}" data-act="openday" data-v="${d.k}" title="${h(say(d))}" aria-label="${h(longDate(d.k))}: ${h(say(d))}"><span class="num">${d.on ? (d.t.known ? fmt(d.t.sum, 0) : '?') + (d.t.missing && d.t.known ? '*' : '') : ''}</span>${d.on && d.t.known ? `<i style="height:${d.t.sum / top * 88}%"></i>` : ''}</button>`).join('')}</div>
+    <div class="days" aria-hidden="true">${days.map(d => `<span>${toDate(d.k).toLocaleDateString(undefined, {weekday: 'short'})}</span>`).join('')}</div>
+    <p class="soft small" style="margin:12px 0 0">${goal ? `Dashed line: your goal of ${show(goal, nut)}. ` : ''}${part ? '* Paler bars are incomplete because a food is missing this number. ' : ''}Tap a day to open it.</p>
+  </section>
+  <details class="card"><summary>See all the numbers</summary><div class="scroll"><table><tr><th>Day</th>${NUTS.map(x => `<th>${x.name}</th>`).join('')}</tr>
+    ${days.map(d => `<tr><th>${toDate(d.k).toLocaleDateString(undefined, {weekday: 'short', day: 'numeric'})}</th>${NUTS.map(x => `<td class="num">${!d.on ? '–' : !d.all[x.k].known ? 'missing' : show(d.all[x.k].sum, x) + (d.all[x.k].missing ? '*' : '')}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+}
+
+function viewSettings() {
+  const key = getKey(), last = flag('backup');
+  return `<h1>Settings</h1>
+  <form class="card" id="goalform" novalidate><h2>Daily goals</h2><p class="soft small">Leave any of these blank to skip it.</p>
+    <div class="two">${NUTS.map(x => `<label>${x.name} (${x.unit})<input name="${x.k}" inputmode="decimal" autocomplete="off" value="${S.goals[x.k] ?? ''}"></label>`).join('')}</div>
+    <p class="miss" id="goalerr" role="alert"></p><button class="btn main wide" style="margin-top:0">Save goals</button></form>
+  <form class="card" id="keyform"><h2>USDA key</h2><p class="soft small">${key ? `A key ending in ${h(key.slice(-4))} is saved on this device.` : 'You need a free key to search for foods.'} It is only sent to USDA when you search, and is never in your backup.</p>
+    ${key ? '' : '<p class="small"><a href="https://fdc.nal.usda.gov/api-key-signup" target="_blank" rel="noopener noreferrer">Get a free key from USDA</a></p>'}
+    <label>${key ? 'Replace key' : 'Paste your key'}<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button class="btn main wide" style="margin-top:0">Save key</button>${key ? '<button type="button" class="btn bad wide" data-act="dropkey">Remove key</button>' : ''}</form>
+  <section class="card"><h2>Backup</h2><p class="soft small">Your log lives only in this browser. Clearing browser data or deleting the app icon erases it, so export a copy now and then.</p>
+    <p class="small">Last export: ${last ? h(longDate(last)) : 'never'}</p>
+    <button class="btn main wide" data-act="export">Export backup</button><button class="btn wide" data-act="import">Import backup</button></section>
+  <p class="soft small" style="padding:0 4px">Food data comes from USDA FoodData Central.</p>`;
+}
+
+/* ============ PART 8: POP-UP PANELS ============ */
+let P = null;   // what the open panel is about
+function openSheet(html) {
+  $('sheet').innerHTML = html;
+  $('toast').hidden = true;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0; $('dlgTitle').focus({preventScroll: true});
+}
+const closeSheet = () => { P = null; if (dlg.open) dlg.close(); };
+const head = (title, sub) => `<div class="row"><div class="grow"><h2 id="dlgTitle" tabindex="-1">${h(title)}</h2>${sub ? `<span class="soft small">${h(sub)}</span>` : ''}</div><button class="icon" data-act="close" aria-label="Close">×</button></div>`;
+
+function openFood(food, entry) {
+  food = clone(food);
+  const list = servingsOf(food), use = entry || food.last;
+  let i = use ? list.findIndex(s => sameServing(s, use.serving)) : 0;
+  if (i < 0) { list.unshift(clone(use.serving)); i = 0; }
+  P = {type: 'food', food, list, i, entry, touched: false, meal: entry ? entry.meal : ui.meal,
+    qty: String(use ? +use.qty.toFixed(3) : isUnit(list[0]) ? 100 : 1), note: ''};
+  drawFood();
+  if (!entry && food.source === 'generic' && !food.full && getKey()) {
+    const mine = P; mine.note = 'Loading servings…'; drawFood();
+    addPortions(food).then(() => mine.note = '', e => mine.note = 'Common servings could not load. You can still use grams.').then(() => {
+      if (P !== mine) return;
+      if (food.servings.length) {
+        const cur = mine.list[mine.i];
+        mine.list = servingsOf(food);
+        const j = mine.list.findIndex(s => sameServing(s, cur));
+        if (mine.touched || use) { if (j < 0) mine.list.unshift(cur); mine.i = Math.max(j, 0); }
+        else { mine.i = 0; mine.qty = '1'; }
+      }
+      const typing = document.activeElement?.id === 'qty';
+      drawFood(); if (typing) $('qty').focus();
+    });
+  }
+}
+function drawFood() {
+  const {food, entry} = P, own = food.source === 'own' && S.foods[food.id];
+  const src = {own: 'My food', generic: 'Generic food', branded: food.brand || 'Branded food'}[food.source];
+  openSheet(head(food.name, src) + `<form id="foodform" novalidate>
+    <label for="qty" style="margin-bottom:5px">How much?</label>
+    <div class="row" style="margin-bottom:12px"><button type="button" class="icon" data-act="step" data-v="-1" aria-label="Less">−</button>
+      <input id="qty" inputmode="decimal" autocomplete="off" style="text-align:center;font-size:22px;font-weight:700" value="${h(P.qty)}">
+      <button type="button" class="icon" data-act="step" data-v="1" aria-label="More">+</button></div>
+    <label>Serving<select id="serv">${P.list.map((s, i) => `<option value="${i}" ${i === P.i ? 'selected' : ''}>${isUnit(s) ? (s.label === 'g' ? 'grams' : 'milliliters') : h(s.label) + (food.base.unit === 'serving' ? '' : ` (${fmt(s.amount, 1)} ${food.base.unit})`)}</option>`).join('')}</select></label>
+    ${P.note ? `<p class="soft small" role="status">${h(P.note)}</p>` : ''}
+    <label>Meal<select id="fmeal">${Object.entries(MEALS).map(([m, n]) => `<option value="${m}" ${m === P.meal ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <div class="facts num" id="facts"></div>
+    <div class="stick"><button class="btn main wide" style="margin:0">${entry ? 'Save changes' : 'Log food'}</button></div>
+    ${entry ? '<button type="button" class="btn bad wide" data-act="delentry">Delete from log</button>' : ''}
+    ${!entry && own ? '<button type="button" class="btn wide" data-act="editown">Edit label numbers</button>' : ''}
+    ${!entry && S.foods[food.id] ? `<button type="button" class="btn bad wide" data-act="delfood">${own ? 'Delete this food' : 'Remove from saved foods'}</button>` : ''}
+  </form>`);
+  drawFacts();
+}
+function drawFacts() {
+  const q = readNum(P.qty), n = q > 0 ? nutrition(P.food, q, P.list[P.i]) : null;
+  $('facts').innerHTML = !n ? '<span class="soft" style="grid-column:1/-1">Enter an amount above zero.</span>' :
+    NUTS.map(x => `<div>${n[x.k] == null ? '<b class="miss" style="font-size:16px">missing</b>' : `<b>${show(n[x.k], x)}</b>`}<span class="small soft">${x.name}</span></div>`).join('');
+}
+function openOwn(food) {
+  P = {type: 'own', food};
+  const s = food?.servings[0], v = x => h(x ?? ''), hasWeight = food && food.base.unit !== 'serving';
+  openSheet(head(food ? 'Edit food' : 'Add a food', 'Copy the numbers for one serving from the label') + `<form id="ownform" novalidate>
+    <label>Name<input name="name" maxlength="120" autocomplete="off" value="${v(food ? food.name : Q.text.trim())}"></label>
+    <label>Brand (optional)<input name="brand" maxlength="80" autocomplete="off" value="${v(food?.brand)}"></label>
+    <label>One serving is<input name="label" maxlength="60" autocomplete="off" placeholder="1 bar" value="${v(s?.label)}"></label>
+    <div class="two"><label>Serving weight<input name="weight" inputmode="decimal" autocomplete="off" placeholder="Optional" value="${v(hasWeight ? s.amount : '')}"></label>
+      <label>Measured in<select name="unit"><option value="g">grams</option><option value="ml" ${food?.base.unit === 'ml' ? 'selected' : ''}>milliliters</option></select></label></div>
+    <p class="soft small">If the label does not list a number, leave it blank and it will show as missing. Type 0 only if the label says 0.</p>
+    <div class="two">${NUTS.map(x => `<label>${x.name} (${x.unit})<input name="${x.k}" inputmode="decimal" autocomplete="off" value="${v(food?.n[x.k])}"></label>`).join('')}</div>
+    <p class="miss" id="ownerr" role="alert"></p>
+    <div class="stick"><button class="btn main wide" style="margin:0">${food ? 'Save food' : 'Save and choose amount'}</button></div></form>`);
+}
+async function submitOwn(form) {
+  const get = k => form.elements[k].value.trim(), fail = m => { $('ownerr').textContent = m; };
+  const name = get('name'), weight = readNum(get('weight')), n = {}, old = P.food;
+  if (!name) return fail('Please give the food a name.');
+  if (weight !== null && !(weight > 0)) return fail('Serving weight must be a number above zero, or blank.');
+  for (const x of NUTS) { n[x.k] = readNum(get(x.k)); if (Number.isNaN(n[x.k])) return fail(`${x.name} must be a plain number, or blank.`); }
+  const base = weight ? {unit: get('unit'), amount: weight} : {unit: 'serving', amount: 1};
+  let label = get('label') || '1 serving'; if (label === 'g' || label === 'ml') label = '1 serving';
+  const food = {id: old ? old.id : 'own-' + uid(), name, brand: get('brand'), source: 'own', base, n, servings: [{label, amount: base.amount}], full: true};
+  // Saved meals and the remembered amount should follow the edited label. Logged days do not change.
+  const move = use => sameServing(use.serving, old.servings[0]) ? {...use, serving: food.servings[0]} :
+    isUnit(use.serving) && use.serving.label === base.unit ? use : null;
+  const meals = [];
+  if (old) {
+    if (old.last) { food.lastUsed = old.lastUsed; food.last = move(old.last) || {qty: 1, serving: food.servings[0]}; }
+    for (const m of Object.values(S.meals)) for (const it of m.items) if (it.food.id === old.id) {
+      const moved = move({qty: it.qty, serving: it.serving});
+      if (moved) { Object.assign(it, moved, {food: bare(food)}); if (!meals.includes(m.id)) meals.push(m.id); }
+    }
+  }
+  S.foods[food.id] = food;
+  if (!await save({foods: [food.id], meals})) return closeSheet();
+  if (ui.tab === 'add') drawResults();
+  if (old) { closeSheet(); toast('Food saved'); } else openFood(food);
+}
+function openMeal(m) {
+  P = {type: 'meal', id: m.id};
+  openSheet(head(m.name, `Logs to ${MEALS[ui.meal]}, ${dateName(ui.date)}`) +
+    `<ul class="list">${m.items.map(it => `<li><div class="item"><span class="grow"><b>${h(it.food.name)}</b><span class="soft small">${h(amountText(it.qty, it.serving))}</span></span></div></li>`).join('')}</ul>
+    <button class="btn main wide" data-act="logmeal" data-v="${h(m.id)}">Log this meal</button><button class="btn bad wide" data-act="delmeal">Delete saved meal</button>`);
+}
+function openSaveMeal(meal) {
+  P = {type: 'savemeal', meal};
+  openSheet(head('Save as a meal', 'Log all of these foods again with one tap') + `<form id="mealform"><label>Name<input name="name" maxlength="80" autocomplete="off" value="${h('My ' + MEALS[meal].toLowerCase())}"></label><button class="btn main wide">Save meal</button></form>`);
+}
+
+/* ============ PART 9: LOGGING ============ */
+// A copy of the food goes into each entry, so editing a food later never rewrites past days.
+const bare = f => { const {lastUsed, last, ...rest} = clone(f); return rest; };
+const newEntry = (food, qty, serving, meal) => ({id: uid(), meal, food: bare(food), qty, serving: clone(serving)});
+async function logItems(items, date, meal, name) {
+  const made = items.map(x => newEntry(x.food, x.qty, x.serving, meal)), ids = [];
+  (S.days[date] ||= []).push(...made);
+  items.forEach((x, i) => {
+    S.foods[x.food.id] = {...(S.foods[x.food.id] || bare(x.food)), lastUsed: Date.now() - i, last: {qty: x.qty, serving: clone(x.serving)}};
+    ids.push(x.food.id);
+  });
+  const ok = await save({days: [date], foods: ids});
+  if (!ok) return;
+  render();
+  toast(`${name} added to ${MEALS[meal].toLowerCase()}`, async () => {
+    const gone = made.map(e => e.id);
+    S.days[date] = (S.days[date] || []).filter(e => !gone.includes(e.id));
+    if (await save({days: [date]})) render();
+  });
+}
+async function submitFood() {
+  const qty = readNum(P.qty);
+  if (!(qty > 0)) { drawFacts(); $('qty').focus(); return; }
+  const {food, entry, meal} = P, serving = P.list[P.i], date = ui.date;
+  if (!entry) {
+    if (food.source !== 'own' && S.foods[food.id]) S.foods[food.id] = {...S.foods[food.id], ...bare(food)};
+    closeSheet(); ui.meal = meal;
+    return logItems([{food, qty, serving}], date, meal, food.name);
+  }
+  const e = (S.days[date] || []).find(x => x.id === entry.id);
+  closeSheet();
+  if (!e) return render();
+  Object.assign(e, {qty, serving: clone(serving), meal});
+  if (await save({days: [date]})) { render(); toast('Changes saved'); }
+}
+async function removeEntry(id) {
+  const date = ui.date, list = S.days[date] || [], at = list.findIndex(e => e.id === id);
+  closeSheet(); if (at < 0) return render();
+  const [old] = list.splice(at, 1);
+  if (!await save({days: [date]})) return;
+  render();
+  toast('Deleted', async () => { (S.days[date] ||= []).splice(at, 0, old); if (await save({days: [date]})) render(); });
+}
+
+/* ============ PART 10: BACKUP (export and import) ============ */
+// Only the four things listed here go in the file. The USDA key is not one of them.
+const makeBackup = () => ({app: 'Daybite', version: 1, exported: new Date().toISOString(), goals: S.goals, foods: Object.values(S.foods), meals: Object.values(S.meals), days: S.days});
+async function exportBackup() {
+  const file = new File([JSON.stringify(makeBackup())], `daybite-backup-${today()}.json`, {type: 'application/json'});
+  let shared = false;
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files: [file]})) {
+    try { await navigator.share({files: [file]}); shared = true; }        // iPhone: choose "Save to Files"
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  if (!shared) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  flag('backup', today()); render(); toast('Backup exported');
+}
+// Checks every piece of a backup before anything is replaced. Stops at the first problem.
+function readBackup(text) {
+  const bad = why => { throw new Error(why); };
+  let d; try { d = JSON.parse(text); } catch { bad('This file is not a Daybite backup.'); }
+  if (d?.app !== 'Daybite') bad('This file is not a Daybite backup.');
+  if (d.version !== 1) bad('This backup came from a different version of Daybite.');
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : bad('Part of this backup is damaged.');
+  const arr = x => Array.isArray(x) ? x : bad('Part of this backup is damaged.');
+  const str = (x, need) => typeof x === 'string' && (x || !need) ? x.slice(0, 500) : bad('Part of this backup is damaged.');
+  const pos = x => typeof x === 'number' && isFinite(x) && x > 0 ? x : bad('An amount in this backup is damaged.');
+  const id = x => /^[\w-]{1,80}$/.test(x) && x !== '__proto__' ? String(x) : bad('Part of this backup is damaged.');
+  const serving = x => ({label: str(obj(x).label, true), amount: pos(x.amount)});
+  const food = x => {
+    obj(x); obj(x.base); obj(x.n);
+    if (!['g', 'ml', 'serving'].includes(x.base.unit) || !['own', 'generic', 'branded'].includes(x.source)) bad('A food in this backup is damaged.');
+    const n = {};
+    for (const {k} of NUTS) n[k] = x.n[k] == null ? null : typeof x.n[k] === 'number' && isFinite(x.n[k]) && x.n[k] >= 0 ? x.n[k] : bad('A food in this backup is damaged.');
+    return {id: id(x.id), name: str(x.name, true), brand: str(x.brand ?? ''), source: x.source, base: {unit: x.base.unit, amount: pos(x.base.amount)}, n, servings: arr(x.servings).map(serving), full: !!x.full};
+  };
+  const item = x => ({food: food(obj(x).food), qty: pos(x.qty), serving: serving(x.serving)});
+  const out = {goals: {}, foods: {}, meals: {}, days: {}};
+  for (const {k} of NUTS) if (obj(d.goals)[k] != null) out.goals[k] = pos(d.goals[k]);
+  for (const x of arr(d.foods)) {
+    const f = food(x);
+    if (x.last) { f.last = {qty: pos(x.last.qty), serving: serving(x.last.serving)}; f.lastUsed = pos(x.lastUsed); }
+    out.foods[f.id] = f;
+  }
+  for (const m of arr(d.meals)) out.meals[id(obj(m).id)] = {id: m.id, name: str(m.name, true), items: arr(m.items).map(item)};
+  for (const [k, list] of Object.entries(obj(d.days))) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(k) || dayKey(toDate(k)) !== k) bad('A date in this backup is damaged.');
+    out.days[k] = arr(list).map(e => ({id: id(obj(e).id), meal: Object.hasOwn(MEALS, e.meal) ? e.meal : bad('A meal in this backup is damaged.'), ...item(e)}));
+  }
+  return out;
+}
+const countEntries = s => Object.values(s.days).reduce((n, l) => n + l.length, 0);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+async function pickedFile(file) {
+  let next;
+  try { next = readBackup(await file.text()); }
+  catch (e) { P = null; return openSheet(head('Import did not work') + `<p>${h(e.message)}</p><p>Nothing was changed.</p><button class="btn main wide" data-act="close">OK</button>`); }
+  P = {type: 'import', next};
+  const sum = s => `${plural(countEntries(s), 'logged item')}, ${plural(Object.keys(s.foods).length, 'saved food')} and ${plural(Object.keys(s.meals).length, 'saved meal')}`;
+  openSheet(head('Replace your log?') + `<p>The backup has ${sum(next)}.</p><p>It will replace what is here now: ${sum(S)}. Your USDA key stays as it is.</p><button class="btn main wide" data-act="doimport">Replace with backup</button><button class="btn wide" data-act="close">Cancel</button>`);
+}
+async function doImport() {
+  const next = P.next;
+  closeSheet();
+  try {
+    await transact(st => {
+      STORES.forEach(s => st(s).clear());
+      for (const [k, entries] of Object.entries(next.days)) if (entries.length) st('days').put({id: k, entries});
+      for (const s of ['foods', 'meals']) for (const x of Object.values(next[s])) st(s).put(x);
+      st('meta').put({id: 'goals', goals: next.goals});
+    });
+  } catch { return toast('The backup could not be saved. Nothing was changed.'); }
+  S = next; channel?.postMessage('changed'); render(); toast('Backup imported');
+}
+
+/* ============ PART 11: TAPS AND TYPING (connects buttons to actions) ============ */
+let toastTimer, toastUndo;
+function toast(msg, undo) {
+  clearTimeout(toastTimer); toastUndo = undo;
+  $('toast').innerHTML = `<span class="grow">${h(msg)}</span>${undo ? '<button class="link" data-act="undo">Undo</button>' : ''}`;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => $('toast').hidden = true, 6000);
+}
+function go(tab) { closeSheet(); ui.tab = tab; render(); scrollTo(0, 0); }
+const ACT = {
+  tab: v => { if (v === 'add' && ui.tab !== 'add') { Q.text = ''; ui.all = false; } go(v); },
+  day: v => { ui.date = addDays(ui.date, +v); render(); },
+  openday: v => { ui.date = v; go('today'); },
+  addto: v => { ui.meal = v; Q.text = ''; go('add'); },
+  edit: v => { const e = (S.days[ui.date] || []).find(x => x.id === v); if (e) openFood(e.food, e); },
+  meal: v => { ui.meal = v; render(); },
+  nut: v => { ui.nut = v; render(); },
+  all: () => { ui.all = true; drawResults(); },
+  tip: () => { flag('tip', '1'); render(); },
+  retry: runSearch,
+  food: (v, b) => { const f = S.foods[v] || Q[b.dataset.from]?.items?.find(x => x.id === v); if (f) openFood(f); },
+  quick: v => { const f = S.foods[v]; logItems([{food: f, ...f.last}], ui.date, ui.meal, f.name); },
+  newfood: () => openOwn(),
+  editown: () => openOwn(S.foods[P.food.id]),
+  delentry: () => removeEntry(P.entry.id),
+  delfood: async () => {
+    const f = S.foods[P.food.id]; closeSheet(); delete S.foods[f.id];
+    if (!await save({foods: [f.id]})) return;
+    render(); toast('Removed. Days you already logged are unchanged.', async () => { S.foods[f.id] = f; if (await save({foods: [f.id]})) render(); });
+  },
+  savemeal: v => openSaveMeal(v),
+  mealsheet: v => openMeal(S.meals[v]),
+  logmeal: v => { const m = S.meals[v]; closeSheet(); logItems(m.items, ui.date, ui.meal, m.name); },
+  delmeal: async () => {
+    const m = S.meals[P.id]; closeSheet(); delete S.meals[m.id];
+    if (!await save({meals: [m.id]})) return;
+    render(); toast('Saved meal deleted', async () => { S.meals[m.id] = m; if (await save({meals: [m.id]})) render(); });
+  },
+  step: v => {
+    const s = P.list[P.i], jump = isUnit(s) ? 10 : 0.5, q = readNum(P.qty) || 0, next = +(q + v * jump).toFixed(3);
+    if (next > 0) { P.qty = String(next); P.touched = true; $('qty').value = P.qty; drawFacts(); }
+  },
+  close: closeSheet,
+  undo: () => { $('toast').hidden = true; toastUndo?.(); },
+  dropkey: () => { localStorage.removeItem('daybite-usda-key'); render(); toast('Key removed'); },
+  export: exportBackup,
+  import: () => $('file').click(),
+  doimport: doImport,
+};
+document.addEventListener('click', ev => {
+  if (ev.target === dlg) return closeSheet();
+  const b = ev.target.closest('[data-act]');
+  if (b) ACT[b.dataset.act](b.dataset.v, b);
+});
+document.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target;
+  if (f.id === 'searchform') { $('q').blur(); runSearch(); }
+  if (f.id === 'foodform') submitFood();
+  if (f.id === 'ownform') submitOwn(f);
+  if (f.id === 'mealform') {
+    const name = f.elements.name.value.trim(); if (!name) return;
+    const m = {id: 'meal-' + uid(), name, items: S.days[ui.date].filter(e => e.meal === P.meal).map(e => clone({food: e.food, qty: e.qty, serving: e.serving}))};
+    S.meals[m.id] = m; closeSheet();
+    if (await save({meals: [m.id]})) toast('Meal saved. Find it under Add.');
+  }
+  if (f.id === 'goalform') {
+    const g = {};
+    for (const x of NUTS) {
+      const v = readNum(f.elements[x.k].value);
+      if (v !== null && !(v > 0)) return void ($('goalerr').textContent = `${x.name} must be a number above zero, or blank.`);
+      if (v) g[x.k] = v;
+    }
+    S.goals = g; if (await save({goals: true})) { render(); toast('Goals saved'); }
+  }
+  if (f.id === 'keyform') {
+    const k = $('key').value.trim(); if (!k) return;
+    try { localStorage.setItem('daybite-usda-key', k); } catch { return toast('Your browser would not save the key.'); }
+    Q.done = ''; render(); toast('Key saved on this device');
+  }
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'q') { Q.text = ev.target.value; drawResults(); }
+  if (ev.target.id === 'qty') { P.qty = ev.target.value; P.touched = true; drawFacts(); }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'datepick' && t.value) { ui.date = t.value; render(); }
+  if (t.id === 'fmeal') P.meal = t.value;
+  if (t.id === 'file' && t.files[0]) { pickedFile(t.files[0]); t.value = ''; }
+  if (t.id === 'serv') {        // switching to grams keeps the same amount of food; other switches start at 1
+    const from = P.list[P.i], to = P.list[+t.value], q = readNum(P.qty) || 1;
+    P.i = +t.value; P.touched = true;
+    P.qty = String(isUnit(to) ? +(q * from.amount).toFixed(1) : 1);
+    $('qty').value = P.qty; drawFacts();
+  }
+});
+dlg.addEventListener('close', () => { P = null; });
+// Keeps panels above the iPhone keyboard.
+const fit = () => {
+  const v = window.visualViewport, st = document.documentElement.style;
+  st.setProperty('--vh', v.height + 'px'); st.setProperty('--kb', Math.max(0, innerHeight - v.height - v.offsetTop) + 'px');
+};
+if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); fit(); }
+// If the app was left open overnight, move on to the new day.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || ui.now === today()) return;
+  if (ui.date === ui.now && !dlg.open) ui.date = today();
+  ui.now = today(); ui.meal = guessMeal(); if (!dlg.open) render();
+});
+
+/* ============ START ============ */
+loadAll().then(render, () => {
+  $('view').innerHTML = '<div class="note"><b>Daybite cannot save in this browser</b><p>Private browsing or blocked storage may be the cause. Open this page in a normal Safari window.</p></div>';
+});
+navigator.storage?.persist?.().catch(() => {});   // asks the browser to keep your log safe
+</script>
+</body>
+</html>
